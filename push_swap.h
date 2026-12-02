@@ -13,6 +13,22 @@ typedef enum e_strategy
 	ADAPTIVE
 }	t_strategy;
 
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_op;
+
 typedef struct s_stack
 {
 	int	*values;
@@ -24,6 +40,8 @@ typedef struct s_data
 	t_stack		a;
 	t_stack		b;
 	t_strategy	strategy;
+	double		disorder;
+	int			counts[OP_COUNT];
 }	t_data;
 
 int		parse_args(int argc, char **argv, t_data *data);
@@ -45,5 +63,17 @@ void	rr(t_stack *a, t_stack *b);
 void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
+
+void	do_op(t_data *d, t_op op);
+int		sort_stack(t_data *d);
+int		is_sorted(t_stack *s);
+int		find_pos(t_stack *s, int value);
+int		find_min(t_stack *s);
+void	bring_to_top(t_data *d, int pos, t_op rot, t_op rev);
+int		index_stack(t_stack *a);
+void	sort_three(t_data *d);
+void	sort_simple(t_data *d);
+void	sort_medium(t_data *d);
+void	sort_complex(t_data *d);
 
 #endif

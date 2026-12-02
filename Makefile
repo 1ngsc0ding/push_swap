@@ -13,7 +13,13 @@ SRCS = main.c \
 	operations/push.c \
 	operations/rotate.c \
 	operations/reverse_rotate.c \
-	sort/disorder.c
+	sort/disorder.c \
+	sort/do_op.c \
+	sort/sort.c \
+	sort/sort_utils.c \
+	sort/sort_simple.c \
+	sort/sort_medium.c \
+	sort/sort_complex.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -18,8 +18,12 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 
-	// Connect to the sorted algo here
-	
+	if (sort_stack(&data) == 1)
+	{
+		print_error();
+		free_data(&data);
+		return (1);
+	}
 	free_data(&data);
 	return (0);
 }

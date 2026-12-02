@@ -32,6 +32,7 @@ int		is_duplicate(int *values, int size);
 int		init_stacks(t_data *data, int capacity);
 void	free_data(t_data *data);
 void	print_error(void);
+double	compute_disorder(t_stack *a);
 
 void	sa(t_stack *a);
 void	sb(t_stack *b);

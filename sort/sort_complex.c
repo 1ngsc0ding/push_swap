@@ -1,8 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 04:51:09 by atchchan          #+#    #+#             */
+/*   Updated: 2026/12/03 04:57:28 by atchchan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-/* One pass on a given bit: every rank with that bit at 0 goes to B,
-** every rank with it at 1 is rotated in A; then everything comes back.
-** Costs at most 2n operations. */
 static void	radix_pass(t_data *d, int bit)
 {
 	int	count;
@@ -22,8 +31,6 @@ static void	radix_pass(t_data *d, int bit)
 		do_op(d, OP_PA);
 }
 
-/* LSD binary radix sort on ranks, O(n log n) operations:
-** ceil(log2(n)) passes of at most 2n operations each. */
 void	sort_complex(t_data *d)
 {
 	int	max_bits;

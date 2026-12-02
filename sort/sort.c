@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 04:53:52 by atchchan          #+#    #+#             */
+/*   Updated: 2026/12/03 04:57:26 by atchchan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	sort_adaptive(t_data *d)
@@ -10,8 +22,6 @@ static void	sort_adaptive(t_data *d)
 		sort_complex(d);
 }
 
-/* Entry point: measures disorder before any move, converts values to
-** ranks, then runs the selected strategy. Returns 1 on malloc failure. */
 int	sort_stack(t_data *d)
 {
 	int	i;

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_medium.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 04:51:15 by atchchan          #+#    #+#             */
+/*   Updated: 2026/12/03 04:57:29 by atchchan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static int	ft_sqrt(int n)
@@ -10,13 +22,6 @@ static int	ft_sqrt(int n)
 	return (r);
 }
 
-/* Push phase of the butterfly sort. i = how many values are in B,
-** and the window is the ranks (i, i + range]:
-**  - rank <= i:          pb then rb (small values go to the bottom of B)
-**  - rank in the window: pb (stays on top of B)
-**  - rank above window:  ra (deal with it later)
-** B ends up mountain-shaped: large ranks near both ends.
-** range ~ 1.5 * sqrt(n), so each value waits for O(sqrt(n)) ra's. */
 static void	push_to_b(t_data *d)
 {
 	int	i;
@@ -43,9 +48,6 @@ static void	push_to_b(t_data *d)
 	}
 }
 
-/* Butterfly (sliding-window bucket) sort, O(n sqrt(n)) operations.
-** Pull phase: the largest rank left in B is always b.size - 1;
-** rotate it to the top the cheaper way and pa it. */
 void	sort_medium(t_data *d)
 {
 	if (d->a.size <= 3)

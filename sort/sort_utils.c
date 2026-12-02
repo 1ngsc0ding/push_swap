@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_utils.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 04:51:25 by atchchan          #+#    #+#             */
+/*   Updated: 2026/12/03 04:51:26 by atchchan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	is_sorted(t_stack *s)
@@ -14,7 +26,6 @@ int	is_sorted(t_stack *s)
 	return (1);
 }
 
-/* Index of value in the stack (0 = top), or -1 if absent. */
 int	find_pos(t_stack *s, int value)
 {
 	int	i;
@@ -45,8 +56,6 @@ int	find_min(t_stack *s)
 	return (min);
 }
 
-/* Moves the element at pos to the top using the cheaper direction.
-** rot/rev select the stack: (OP_RA, OP_RRA) or (OP_RB, OP_RRB). */
 void	bring_to_top(t_data *d, int pos, t_op rot, t_op rev)
 {
 	int	size;
@@ -66,8 +75,6 @@ void	bring_to_top(t_data *d, int pos, t_op rot, t_op rev)
 	}
 }
 
-/* Replaces every value by its rank (0 = smallest, size-1 = largest).
-** Order is unchanged, so the operations produced are the same. */
 int	index_stack(t_stack *a)
 {
 	int	*ranks;

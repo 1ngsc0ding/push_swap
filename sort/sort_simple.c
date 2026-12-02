@@ -1,6 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_simple.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 04:51:18 by atchchan          #+#    #+#             */
+/*   Updated: 2026/12/03 04:57:31 by atchchan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-/* Sorts 2 or 3 elements of A in at most 2 operations. */
 void	sort_three(t_data *d)
 {
 	int	*v;
@@ -21,10 +32,6 @@ void	sort_three(t_data *d)
 		do_op(d, OP_SA);
 }
 
-/* Selection sort, O(n^2) operations: bring the minimum of A to the
-** top (at most n/2 rotations) and push it to B, n times. B then holds
-** the minimums with the largest on top, so pa-ing them back is sorted.
-** Stops early once the rest of A is already in order. */
 void	sort_simple(t_data *d)
 {
 	while (d->a.size > 3 && !is_sorted(&d->a))

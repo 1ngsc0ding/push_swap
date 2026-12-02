@@ -12,7 +12,8 @@ SRCS = main.c \
 	operations/swap.c \
 	operations/push.c \
 	operations/rotate.c \
-	operations/reverse_rotate.c
+	operations/reverse_rotate.c \
+	sort/disorder.c
 
 OBJS = $(SRCS:.c=.o)
 

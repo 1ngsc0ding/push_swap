@@ -1,9 +1,16 @@
-#include "../push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/09 17:29:59 by cboonpal         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-static int	is_space(char c)
-{
-	return (c == ' ' || (c >= 9 && c <= 13));
-}
+#include "../push_swap.h"
 
 static int	append_value(t_data *data, int value, int *capacity)
 {
@@ -42,7 +49,7 @@ static int	read_number_arg(const char *cursor, t_data *data, int *capacity)
 	found = 0;
 	while (*cursor)
 	{
-		while (is_space(*cursor))
+		while (is_space_char(*cursor))
 			cursor++;
 		if (!*cursor)
 			break ;
@@ -109,5 +116,5 @@ int	parse_args(int argc, char **argv, t_data *data)
 		return (0);
 	if (is_duplicate(data->a.values, data->a.size) == 1)
 		return (1);
-	return (init_stacks(data, data->a.size));
+	return (init_stack_b(data, data->a.size));
 }

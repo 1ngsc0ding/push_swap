@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 15:04:17 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/09 17:25:31 by cboonpal         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
@@ -44,10 +56,12 @@ typedef struct s_data
 	int			counts[OP_COUNT];
 }				t_data;
 
+int				is_digit(char c);
+int				is_space_char(char c);
 int				parse_args(int argc, char **argv, t_data *data);
 int				parse_number(const char **cursor, int *value);
 int				is_duplicate(int *values, int size);
-int				init_stacks(t_data *data, int capacity);
+int				init_stack_b(t_data *data, int capacity);
 void			free_data(t_data *data);
 void			print_error(void);
 double			compute_disorder(t_stack *a);

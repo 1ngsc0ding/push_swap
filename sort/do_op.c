@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   do_op.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:50:34 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/03 04:57:24 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/09 15:08:12 by cboonpal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	exec_op(t_data *d, t_op op)
 void	do_op(t_data *d, t_op op)
 {
 	static const char	*names[OP_COUNT] = {"sa\n", "sb\n", "ss\n", "pa\n",
-			"pb\n", "ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
+		"pb\n", "ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
 	int					len;
 
 	exec_op(d, op);

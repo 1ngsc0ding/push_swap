@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:35 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 17:42:22 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:57:58 by cboonpal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ int	is_space_char(char c)
 	return (c == ' ' || (c >= 9 && c <= 13));
 }
 
-// It ends if it found smth else that is not number
 int	read_digit(const char **cursor, int sign, int *value)
 {
 	long long	number;

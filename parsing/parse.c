@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 17:29:59 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:58:45 by cboonpal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static int	read_number_arg(const char *cursor, t_data *data, int *capacity)
 		while (is_space_char(*cursor))
 			cursor++;
 		if (!*cursor)
-			break ;
+			return (1);
 		if (parse_number(&cursor, &value) == 1 || append_value(data, value,
 				capacity) == 1)
 			return (1);

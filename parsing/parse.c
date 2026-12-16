@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 21:58:45 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 08:11:06 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,16 @@ static int	string_equal(char *left, char *right)
 	return (left[i] == right[i]);
 }
 
-static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen)
+static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen,
+		int *bench)
 {
 	if (*flag_seen)
 		return (1);
+	if (string_equal(arg, "--bench"))
+	{
+		*bench = 1;
+		return (0);
+	}
 	*flag_seen = 1;
 	if (string_equal(arg, "--simple"))
 		*strategy = SIMPLE;
@@ -91,7 +97,7 @@ static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen)
 	return (0);
 }
 
-int	parse_args(int argc, char **argv, t_data *data)
+int	parse_args(int argc, char **argv, t_data *data, int *bench)
 {
 	int	i;
 	int	capacity;
@@ -105,7 +111,7 @@ int	parse_args(int argc, char **argv, t_data *data)
 	{
 		if (argv[i][0] == '-' && argv[i][1] == '-')
 		{
-			if (read_strategy(argv[i], &data->strategy, &flag_seen) == 1)
+			if (read_strategy(argv[i], &data->strategy, &flag_seen, bench) == 1)
 				return (1);
 		}
 		else if (read_number_arg(argv[i], data, &capacity) == 1)

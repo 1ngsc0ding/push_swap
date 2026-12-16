@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:04:17 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/16 07:56:52 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 08:08:07 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ typedef struct s_data
 
 int				is_digit(char c);
 int				is_space_char(char c);
-int				parse_args(int argc, char **argv, t_data *data);
+int				parse_args(int argc, char **argv, t_data *data, int *bench);
 int				parse_number(const char **cursor, int *value);
 int				is_duplicate(int *values, int size);
 int				init_stack_b(t_data *data, int capacity);

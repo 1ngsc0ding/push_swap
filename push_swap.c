@@ -6,7 +6,7 @@
 /*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:04:00 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/16 07:46:50 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 08:09:04 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,15 @@
 int	main(int argc, char **argv)
 {
 	t_data	data;
+	int		bench;
 
+	bench = 0;
 	data.a.values = NULL;
 	data.a.size = 0;
 	data.b.values = NULL;
 	data.b.size = 0;
 	data.strategy = ADAPTIVE;
-	if (parse_args(argc, argv, &data) == 1)
+	if (parse_args(argc, argv, &data, &bench) == 1)
 	{
 		print_error();
 		free_data(&data);
@@ -33,7 +35,8 @@ int	main(int argc, char **argv)
 		free_data(&data);
 		return (1);
 	}
-	print_benchmark(&data);
+	if (bench)
+		print_benchmark(&data);
 	free_data(&data);
 	return (0);
 }

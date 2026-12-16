@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/16 14:52:08 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:24:52 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,13 @@ static int	string_equal(char *left, char *right)
 static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen,
 		int *bench)
 {
-	if (*flag_seen)
-		return (1);
 	if (string_equal(arg, "--bench"))
 	{
 		*bench = 1;
 		return (0);
 	}
+	if (*flag_seen)
+		return (1);
 	*flag_seen = 1;
 	if (string_equal(arg, "--simple"))
 		*strategy = SIMPLE;

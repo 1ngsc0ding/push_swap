@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:15 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 06:40:45 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:58:53 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ static void	push_to_b(t_data *d)
 
 void	sort_medium(t_data *d)
 {
+	d->selected = MEDIUM;
 	if (d->a.size <= 3)
 	{
 		sort_three(d);

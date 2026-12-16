@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:04:17 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/16 07:15:31 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:56:52 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ typedef struct s_data
 	t_stack		a;
 	t_stack		b;
 	t_strategy	strategy;
+	t_strategy	selected;
 	double		disorder;
 	int			counts[OP_COUNT];
 }				t_data;
@@ -89,5 +90,10 @@ void			sort_three(t_data *d);
 void			sort_simple(t_data *d);
 void			sort_medium(t_data *d);
 void			sort_complex(t_data *d);
+
+void			print_benchmark(t_data *d);
+void			bench_putstr(const char *str);
+void			bench_putnbr(int n);
+void			bench_print_op(const char *name, int count);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:04:00 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 15:04:02 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:46:50 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ int	main(int argc, char **argv)
 		free_data(&data);
 		return (1);
 	}
+	print_benchmark(&data);
 	free_data(&data);
 	return (0);
 }

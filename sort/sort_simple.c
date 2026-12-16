@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:18 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 07:16:59 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:59:11 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	sort_three(t_data *d)
 
 void	sort_simple(t_data *d)
 {
+	d->selected = SIMPLE;
 	while (d->a.size > 3 && !is_sorted(d))
 	{
 		bring_to_top(d, find_pos(&d->a, find_min(&d->a)), OP_RA, OP_RRA);

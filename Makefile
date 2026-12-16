@@ -30,6 +30,8 @@ SRCS = 	parsing/parse.c \
 	sort/sort_simple.c \
 	sort/sort_medium.c \
 	sort/sort_complex.c \
+	benchmark/benchmark.c \
+	benchmark/benchmark_utils.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:09 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 07:16:34 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:58:36 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	sort_complex(t_data *d)
 	int	max_bits;
 	int	bit;
 
+	d->selected = COMPLEX;
 	if (d->a.size <= 3)
 	{
 		sort_three(d);

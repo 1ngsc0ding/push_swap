@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/16 17:24:52 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 18:36:10 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,8 @@ static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen,
 {
 	if (string_equal(arg, "--bench"))
 	{
+		if (*bench == 1)
+			return (1);
 		*bench = 1;
 		return (0);
 	}

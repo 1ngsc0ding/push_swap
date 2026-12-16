@@ -29,6 +29,17 @@ make
 
 The strategy flag is optional; the default is `ADAPTIVE`.
 
+Shuffle data + Benchmark
+```sh
+shuf -i 0-9999 -n 500 > args.txt; ./push_swap --bench $(cat args.txt) 2>bench.txt | ./checker $(cat args.txt) && cat bench.txt
+```
+
+Consecutive data + Benchmark
+```sh
+python3 -c "print(' '.join([str(abs(i)) for i in range(-1000, 1)]))" > args.txt; ./push_swap --bench $(cat args.txt) 2>benc
+h.txt | ./checker $(cat args.txt) && cat bench.txt
+```
+
 ## Important current limitation
 
 This is a parsing and operations foundation, not a complete sorting program.

@@ -4,22 +4,22 @@ BONUS_NAME = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -fsanitize=address
 
-CHECKER_SRCS = bonus/checker_bonus.c \
-	      bonus/get_next_line_bonus.c \
-	      bonus/get_next_line_utils_bonus.c \
-	      bonus/ft_strcmp_bonus.c \
-	      bonus/str2op_bonus.c \
-	      bonus/checker_parse_bonus.c \
-	      bonus/duplicate_bonus.c \
-	      bonus/error_bonus.c \
-	      bonus/init_stack_bonus.c \
-	      bonus/parse_utils_bonus.c \
-	      bonus/sort_utils_bonus.c \
-	      bonus/do_op_bonus.c \
-		  bonus/push_bonus.c \
-		  bonus/reverse_rotate_bonus.c \
-		  bonus/rotate_bonus.c \
-		  bonus/swap_bonus.c \
+CHECKER_SRCS = checker_bonus.c \
+	      get_next_line_bonus.c \
+	      get_next_line_utils_bonus.c \
+	      ft_strcmp_bonus.c \
+	      str2op_bonus.c \
+	      checker_parse_bonus.c \
+	      duplicate_bonus.c \
+	      error_bonus.c \
+	      init_stack_bonus.c \
+	      parse_utils_bonus.c \
+	      sort_utils_bonus.c \
+	      do_op_bonus.c \
+		  push_bonus.c \
+		  reverse_rotate_bonus.c \
+		  rotate_bonus.c \
+		  swap_bonus.c
 
 CHECKER_OBJ = $(CHECKER_SRCS:.c=.o)
 

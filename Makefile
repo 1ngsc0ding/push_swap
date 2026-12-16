@@ -4,7 +4,7 @@ BONUS_NAME = checker
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -fsanitize=address
 
-PUSHSWAP_SRC = main.c
+PUSHSWAP_SRC = push_swap.c
 CHECKER_SRCS = bonus/checker.c \
 	      bonus/utils/get_next_line.c \
 	      bonus/utils/get_next_line_utils.c \

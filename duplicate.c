@@ -1,29 +1,33 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   str2op.c                                           :+:      :+:    :+:   */
+/*   duplicate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 06:46:42 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 07:23:43 by atchchan         ###   ########.fr       */
+/*   Created: 2026/12/09 15:08:51 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/16 14:51:47 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../checker.h"
+#include "push_swap.h"
 
-int	str2op(char *op)
+int	is_duplicate(int *values, int size)
 {
-	const char	*names[OP_COUNT] = {"sa\n", "sb\n", "ss\n", "pa\n", "pb\n",
-		"ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
-	size_t		i;
+	int	i;
+	int	j;
 
 	i = 0;
-	while (i < OP_COUNT)
+	while (i < size)
 	{
-		if (!ft_strcmp(op, names[i]))
-			return (i);
+		j = i + 1;
+		while (j < size)
+		{
+			if (values[i] == values[j])
+				return (1);
+			j++;
+		}
 		i++;
 	}
-	return (-1);
+	return (0);
 }

@@ -6,11 +6,11 @@
 /*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:05:38 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 15:05:41 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:52:27 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static void	reverse_rotate(t_stack *stack)
 {

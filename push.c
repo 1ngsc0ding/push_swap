@@ -6,11 +6,11 @@
 /*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:05:13 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 15:05:14 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:52:20 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static void	push(t_stack *destination, t_stack *source)
 {

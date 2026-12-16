@@ -6,11 +6,11 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:10:35 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 21:57:58 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:52:16 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	is_digit(char c)
 {

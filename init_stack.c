@@ -6,11 +6,11 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:09:49 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 17:25:18 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 14:52:00 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	init_stack_b(t_data *data, int capacity)
 {

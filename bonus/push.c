@@ -1,46 +1,46 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   rotate.c                                           :+:      :+:    :+:   */
+/*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 15:05:25 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 15:05:27 by cboonpal         ###   ########.fr       */
+/*   Created: 2026/12/09 15:05:13 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/16 14:49:29 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "checker.h"
 
-static void	rotate(t_stack *stack)
+static void	push(t_stack *destination, t_stack *source)
 {
-	int	first;
 	int	i;
 
-	if (stack->size < 2)
+	if (source->size == 0)
 		return ;
-	first = stack->values[0];
-	i = 0;
-	while (i < stack->size - 1)
+	i = destination->size;
+	while (i > 0)
 	{
-		stack->values[i] = stack->values[i + 1];
+		destination->values[i] = destination->values[i - 1];
+		i--;
+	}
+	destination->values[0] = source->values[0];
+	destination->size++;
+	i = 0;
+	while (i < source->size - 1)
+	{
+		source->values[i] = source->values[i + 1];
 		i++;
 	}
-	stack->values[stack->size - 1] = first;
+	source->size--;
 }
 
-void	ra(t_stack *a)
+void	pa(t_stack *a, t_stack *b)
 {
-	rotate(a);
+	push(a, b);
 }
 
-void	rb(t_stack *b)
+void	pb(t_stack *a, t_stack *b)
 {
-	rotate(b);
-}
-
-void	rr(t_stack *a, t_stack *b)
-{
-	rotate(a);
-	rotate(b);
+	push(b, a);
 }

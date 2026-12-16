@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker_parse.c                                    :+:      :+:    :+:   */
+/*   parse.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
+/*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 08:21:09 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 08:25:51 by atchchan         ###   ########.fr       */
+/*   Created: 2026/12/09 15:10:23 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/16 14:52:08 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../push_swap.h"
+#include "push_swap.h"
 
 static int	append_value(t_data *data, int value, int *capacity)
 {
@@ -63,16 +63,58 @@ static int	read_number_arg(const char *cursor, t_data *data, int *capacity)
 	return (0);
 }
 
-int	parse_args_checker(int argc, char **argv, t_data *data)
+static int	string_equal(char *left, char *right)
+{
+	int	i;
+
+	i = 0;
+	while (left[i] && right[i] && left[i] == right[i])
+		i++;
+	return (left[i] == right[i]);
+}
+
+static int	read_strategy(char *arg, t_strategy *strategy, int *flag_seen,
+		int *bench)
+{
+	if (*flag_seen)
+		return (1);
+	if (string_equal(arg, "--bench"))
+	{
+		*bench = 1;
+		return (0);
+	}
+	*flag_seen = 1;
+	if (string_equal(arg, "--simple"))
+		*strategy = SIMPLE;
+	else if (string_equal(arg, "--medium"))
+		*strategy = MEDIUM;
+	else if (string_equal(arg, "--complex"))
+		*strategy = COMPLEX;
+	else if (string_equal(arg, "--adaptive"))
+		*strategy = ADAPTIVE;
+	else
+		return (1);
+	return (0);
+}
+
+int	parse_args(int argc, char **argv, t_data *data, int *bench)
 {
 	int	i;
 	int	capacity;
+	int	flag_seen;
 
 	i = 1;
 	capacity = 0;
+	flag_seen = 0;
+	data->strategy = ADAPTIVE;
 	while (i < argc)
 	{
-		if (read_number_arg(argv[i], data, &capacity))
+		if (argv[i][0] == '-' && argv[i][1] == '-')
+		{
+			if (read_strategy(argv[i], &data->strategy, &flag_seen, bench) == 1)
+				return (1);
+		}
+		else if (read_number_arg(argv[i], data, &capacity) == 1)
 			return (1);
 		i++;
 	}

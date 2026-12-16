@@ -1,33 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   duplicate.c                                        :+:      :+:    :+:   */
+/*   init_stack.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: cboonpal <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 15:08:51 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 15:08:52 by cboonpal         ###   ########.fr       */
+/*   Created: 2026/12/09 15:09:49 by cboonpal          #+#    #+#             */
+/*   Updated: 2026/12/16 14:49:20 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "checker.h"
 
-int	is_duplicate(int *values, int size)
+int	init_stack_b(t_data *data, int capacity)
 {
-	int	i;
-	int	j;
-
-	i = 0;
-	while (i < size)
-	{
-		j = i + 1;
-		while (j < size)
-		{
-			if (values[i] == values[j])
-				return (1);
-			j++;
-		}
-		i++;
-	}
+	data->b.values = malloc(sizeof(int) * capacity);
+	if (!data->b.values)
+		return (1);
+	data->b.size = 0;
 	return (0);
 }

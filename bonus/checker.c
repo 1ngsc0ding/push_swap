@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 05:11:33 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 07:19:45 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 08:24:11 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,7 @@ int	main(int argc, char **argv)
 	data.a.size = 0;
 	data.b.values = NULL;
 	data.b.size = 0;
-	data.strategy = ADAPTIVE;
-	if (parse_args(argc, argv, &data) == 1)
+	if (parse_args_checker(argc, argv, &data))
 	{
 		print_error();
 		free_data(&data);

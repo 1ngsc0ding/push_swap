@@ -9,7 +9,9 @@ CHECKER_SRCS = bonus/checker.c \
 	      bonus/utils/get_next_line.c \
 	      bonus/utils/get_next_line_utils.c \
 	      bonus/utils/ft_strcmp.c \
-	      bonus/utils/str2op.c
+	      bonus/utils/str2op.c \
+	      bonus/utils/checker_parse.c
+
 
 PUSHSWAP_OBJ = $(PUSHSWAP_SRC:.c=.o)
 CHECKER_OBJ = $(CHECKER_SRCS:.c=.o)

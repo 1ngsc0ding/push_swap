@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:53:52 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/03 04:57:26 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:16:01 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	sort_stack(t_data *d)
 	while (i < OP_COUNT)
 		d->counts[i++] = 0;
 	d->disorder = compute_disorder(&d->a);
-	if (d->a.size < 2 || is_sorted(&d->a))
+	if (d->a.size < 2 || is_sorted(d))
 		return (0);
 	if (index_stack(&d->a) == 1)
 		return (1);

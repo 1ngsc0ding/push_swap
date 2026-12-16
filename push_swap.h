@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:04:17 by cboonpal          #+#    #+#             */
-/*   Updated: 2026/12/09 17:25:31 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:15:31 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,9 +78,9 @@ void			rra(t_stack *a);
 void			rrb(t_stack *b);
 void			rrr(t_stack *a, t_stack *b);
 
-void			do_op(t_data *d, t_op op);
+void			do_op(t_data *d, t_op op, int vis);
 int				sort_stack(t_data *d);
-int				is_sorted(t_stack *s);
+int				is_sorted(t_data *d);
 int				find_pos(t_stack *s, int value);
 int				find_min(t_stack *s);
 void			bring_to_top(t_data *d, int pos, t_op rot, t_op rev);

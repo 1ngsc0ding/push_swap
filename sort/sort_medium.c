@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:15 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/03 04:57:29 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 06:40:45 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,18 @@ static void	push_to_b(t_data *d)
 	{
 		if (d->a.values[0] <= i)
 		{
-			do_op(d, OP_PB);
+			do_op(d, OP_PB, 1);
 			if (d->b.size > 1)
-				do_op(d, OP_RB);
+				do_op(d, OP_RB, 1);
 			i++;
 		}
 		else if (d->a.values[0] <= i + range)
 		{
-			do_op(d, OP_PB);
+			do_op(d, OP_PB, 1);
 			i++;
 		}
 		else
-			do_op(d, OP_RA);
+			do_op(d, OP_RA, 1);
 	}
 }
 
@@ -59,6 +59,6 @@ void	sort_medium(t_data *d)
 	while (d->b.size > 0)
 	{
 		bring_to_top(d, find_pos(&d->b, d->b.size - 1), OP_RB, OP_RRB);
-		do_op(d, OP_PA);
+		do_op(d, OP_PA, 1);
 	}
 }

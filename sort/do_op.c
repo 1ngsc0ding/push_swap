@@ -6,7 +6,7 @@
 /*   By: cboonpal <cboonpal@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:50:34 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/09 15:08:12 by cboonpal         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:24:03 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ static void	exec_op(t_data *d, t_op op)
 		rrb(&d->b);
 }
 
-void	do_op(t_data *d, t_op op)
+void	do_op(t_data *d, t_op op, int vis)
 {
 	static const char	*names[OP_COUNT] = {"sa\n", "sb\n", "ss\n", "pa\n",
 		"pb\n", "ra\n", "rb\n", "rr\n", "rra\n", "rrb\n", "rrr\n"};
@@ -43,5 +43,6 @@ void	do_op(t_data *d, t_op op)
 	len = 0;
 	while (names[op][len])
 		len++;
-	write(1, names[op], len);
+	if (vis == 1)
+		(write(1, names[op], len));
 }

@@ -6,16 +6,20 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:25 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/03 04:51:26 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:15:45 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_sorted(t_stack *s)
+int	is_sorted(t_data *d)
 {
-	int	i;
+	int		i;
+	t_stack	*s;
 
+	if (d->b.size != 0)
+		return (0);
+	s = &d->a;
 	i = 0;
 	while (i + 1 < s->size)
 	{
@@ -70,7 +74,7 @@ void	bring_to_top(t_data *d, int pos, t_op rot, t_op rev)
 	}
 	while (pos > 0)
 	{
-		do_op(d, rot);
+		do_op(d, rot, 1);
 		pos--;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:51:09 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/03 04:57:28 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 07:16:34 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,13 +22,13 @@ static void	radix_pass(t_data *d, int bit)
 	while (count < size)
 	{
 		if ((d->a.values[0] >> bit) & 1)
-			do_op(d, OP_RA);
+			do_op(d, OP_RA, 1);
 		else
-			do_op(d, OP_PB);
+			do_op(d, OP_PB, 1);
 		count++;
 	}
 	while (d->b.size > 0)
-		do_op(d, OP_PA);
+		do_op(d, OP_PA, 1);
 }
 
 void	sort_complex(t_data *d)
@@ -45,7 +45,7 @@ void	sort_complex(t_data *d)
 	while (((d->a.size - 1) >> max_bits) != 0)
 		max_bits++;
 	bit = 0;
-	while (bit < max_bits && !is_sorted(&d->a))
+	while (bit < max_bits && !is_sorted(d))
 	{
 		radix_pass(d, bit);
 		bit++;

@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker_parse.c                                    :+:      :+:    :+:   */
+/*   checker_parse_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 08:21:09 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 14:50:06 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:10:09 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "checker.h"
+#include "checker_bonus.h"
 
 static int	append_value(t_data *data, int value, int *capacity)
 {

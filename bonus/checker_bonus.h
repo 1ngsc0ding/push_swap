@@ -1,20 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker.h                                          :+:      :+:    :+:   */
+/*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: atchchan <atchchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 06:47:05 by atchchan          #+#    #+#             */
-/*   Updated: 2026/12/16 14:48:57 by atchchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:12:46 by atchchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_H
 # define CHECKER_H
 
-// # include "push_swap.h"
-# include "get_next_line.h"
+# include "get_next_line_bonus.h"
 # include <limits.h>
 
 typedef enum e_op
